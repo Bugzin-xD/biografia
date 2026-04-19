@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Biografia | Aula 5</title>
+        <meta name="description" content="Aula 5 de PW | Biografia de Fulano Alguém da Silva">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style/style.css">
+        <link rel="icon" href="style/favicon.png">
+    </head>
+    <body>
+        <section class="inicio">
+            <img src="style/icon.png" class="icon" id="icon" title="Seções" alt="Seções da biografia" onclick="abrir()" draggable="false" oncontextmenu="return false;">
+            <h1 class="title" id="inicio">Biografia</h1>
+            <h3 class="info">Esta biografia está direcionada legalmente e completamente a <em class="nome">Fulano Alguém da Silva</em>, portanto, todos os direitos e nomes foram devidamente registrados com suas permissões, legalizações e preservados em situações específicas, portanto, este documento é uma obra informativa da qual contém seus direitos reservados e mantém o sigilo necessário</h3>
+        </section>
+
+        <section class="historia-div" id="historia">
+            <div class="historia">
+                <h3 class="info-historia"><em class="nome">Fulano Alguém da Silva</em>, foi um homem muito importante, que deu o primeiro passo para a computação avançada da qual conhecemos habitualmente agora</h3>
+                <img src="style/image.png" class="foto" title="Fulano Alguém da Silva" alt="Foto pessoal de Fulano Alguém da Silva" draggable="false" oncontextmenu="return false;">
+                <p class="img-nome">Arquivo pessoal</p>
+            </div>
+        </section>
+
+        <section class="feitos-div" id="feitos">
+            <div>
+                <br><br>
+                <p class="feitos"><b>📜 Fulano Alguém da Silva: O Arquiteto do Abstrato</b>
+                    <br><br>
+Embora o mundo celebre nomes como Turing ou Von Neumann, historiadores de tecnologia sugerem que a base da computação moderna foi, na verdade, rascunhada em guardanapos de café por Fulano Alguém da Silva.
+<br><br>
+<b>⚡ O Algoritmo do "E Se?" (1942)</b>
+<br><br>
+Enquanto o mundo se preocupava com cálculos balísticos, Fulano desenvolveu o Teorema da Premonição Lógica. Foi o primeiro passo para o que hoje chamamos de Processamento Preditivo. Ele teorizou que uma máquina não deveria apenas responder a comandos, mas antecipar a próxima dúvida do usuário. Sem Fulano, o "autocompletar" e as IAs generativas seriam apenas ficção científica.
+<br><br>
+<b>🖥️ O Protocolo Fantasma</b>
+<br><br>
+Fulano foi o primeiro a sugerir que a informação não precisava de um "lugar" físico para existir, mas sim de uma rede de ressonância. Ele chamou isso de "A Teia Etérea", o conceito embrionário da Computação em Nuvem. Diz a lenda que ele tentou patentear o Wi-Fi em 1950 usando apenas bobinas de rádio e fios de cobre de varal.
+<br><br>
+<b>💠 A Arquitetura de Cristal</b>
+<br><br>
+Diferente dos computadores que ocupavam salas inteiras, Fulano projetou o "Núcleo de Silva", uma unidade de processamento que utilizava frequências sonoras em cristais de quartzo para armazenar dados. Foi a semente da Computação Quântica e da miniaturização dos processadores que temos nos nossos bolsos hoje.
+<br><br>
+<b>🏆 Curiosidades sobre o Gênio:</b>
+<br><br>
+O Erro Proposital: Dizem que Fulano inseriu o primeiro "Bug" da história de propósito, apenas para forçar os programadores a aprenderem a revisar seus códigos. Ele chamava isso de Pedagogia do Caos.
+<br>
+Visão de Futuro: Em seu diário de 1958, há uma frase icônica: "Um dia, o homem carregará toda a biblioteca de Alexandria no paletó, e a usará majoritariamente para olhar retratos de felinos."</p>
+            </div>
+        </section>
+
+        <section class="datas" id="datas">
+            <div>
+                <h1 class="data-title">Nascimento/Falecimento</h1>
+                <h3 class="info-data"><em class="nome">Fulano Alguém da Silva</em>, nasceu em 01/03/1920 no em São Paulo e morreu em 05/09/1990 durante o sono</h3>
+                <p class="creditos">Feito por César - 1°C</p>
+            </div>
+        </section>
+
+        <div id="modal" class="modal-lateral">
+            <span class="btn-fechar" onclick="fechar()">&times;</span>
+            <nav>
+                <a onclick="secao('inicio')">Início</a>
+                <a onclick="secao('historia')">Resumo</a>
+                <a onclick="secao('feitos')">Feitos</a>
+                <a onclick="secao('datas')">Nascimento/Falecimento</a>
+                <p class="direitos">Todos os direitos reservados</p>
+            </nav>
+        </div>
+
+        <script>
+            function abrir() {
+                document.getElementById("modal").style.width = "300px";
+            }
+
+            function fechar() {
+                document.getElementById("modal").style.width = "0";
+            }
+
+            function secao(id) {
+                const elemento = document.getElementById(id);
+                if (elemento) { 
+                    fechar();
+                    setTimeout(() => {
+                        const posicao = elemento.getBoundingClientRect().top + window.scrollY;
+
+                        window.scrollTo({
+                            top: posicao,
+                            behavior: 'smooth'
+                        });
+                    }, 50);
+                }
+            }
+
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+        </script>
+    </body>
+</html>

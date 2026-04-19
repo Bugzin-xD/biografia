@@ -1,0 +1,370 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+    backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 8px;
+    border: 2px solid #000;
+    transition: 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {   
+    background: #555;
+}
+
+body {
+    background-image: linear-gradient(145deg, #000, #1a1a1a);
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100%;
+    animation: barra 2.5s ease-out forwards;
+}
+
+:root {
+    --animacao: aparecer 2.5s ease-out forwards;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+@keyframes subir {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(0px);
+        text-shadow: 0px 0px 15px white;
+        font-size: 60px;
+    }
+
+    65% {
+        text-shadow: 0px 0px 8px white;
+        font-size: 50px;
+    }
+
+    100% {
+        text-shadow: none;
+        transform: translateY(-32vh);
+        font-size: 45px;
+    }
+}
+
+@keyframes aparecer {
+    0%, 50%, 80% {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    100% {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+}
+
+@keyframes barra {
+    0%, 50%, 80% {
+        overflow-y: hidden;
+    }
+
+    100% {
+        overflow-y: initial;
+    }
+}
+
+.title {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 33vh;
+    font-size: 50px;
+    position: relative;
+    z-index: 1;
+    animation: subir 3s ease-out forwards;
+}
+
+::selection {
+  background-color: white;
+  color: black;
+}
+
+.icon {
+    width: 40px;
+    height: 33px;
+    margin-top: 15px;
+    margin-left: 15px;
+    cursor: pointer;
+    padding: 5px;
+    animation: var(--animacao);
+    background-color: transparent;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+}
+
+.icon:hover {
+    background-image: linear-gradient(145deg, rgba(128, 128, 128, 0.5), rgba(29, 29, 29, 0.5));
+    border-radius: 8px;
+}
+
+.modal-lateral {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: rgba(29, 29, 29, 0.5);
+    backdrop-filter: blur(10px);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-lateral a {
+    padding: 15px 32px;
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    display: block;
+    transition: 0.3s;
+}
+
+.modal-lateral a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 36px;
+    color: white;
+    cursor: pointer;
+}
+
+.info {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    animation: var(--animacao);
+    text-align: center;
+}
+
+.inicio {
+    min-height: 90vh;
+}
+
+.nome {
+    text-shadow: 0px 0px 2px white;
+    text-decoration: underline;
+}
+
+.historia-div {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    height: 80vh;
+    display: flex;
+    animation: var(--animacao);
+}
+
+.historia {
+    height: 100vh;
+}
+
+.foto {
+    border: 2px solid white;
+    border-radius: 5px;
+    margin-left: 40%;
+    animation: var(--animacao);
+}
+
+a {
+    cursor: pointer;
+}
+
+.info-historia {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    animation: var(--animacao);
+    text-align: center;
+    margin-top: 5%;
+    width: 50%;
+}
+
+.img-nome {
+    color: gray;
+    font-family: 'Montserrat', sans-serif;
+    margin-left: 40%;
+    font-style: italic;
+}
+
+.feitos-div {
+    background-color: rgb(68, 68, 68, 0.3);
+    backdrop-filter: blur(10px);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
+    margin-top: 100vh;
+    height: 90vh;
+}
+
+.feitos {
+    color: white;
+    width: 95%;
+    font-family: 'Montserrat', sans-serif;
+    animation: var(--animacao);
+    margin-left: 2%;
+    font-size: 16px;
+}
+
+.datas {
+    background-color: rgba(33, 33, 33, 0.5);
+    backdrop-filter: blur(10px);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.1);
+    animation: var(--animacao);
+    height: 50vh;
+    margin-top: 100vh;
+}
+
+.data-title {
+    color: white;
+    text-align: center;
+    margin-top: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.info-data {
+    color: white;
+    text-align: center;
+    margin-top: 5%;
+    animation: var(--animacao);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.creditos {
+    font-family: sans-serif;
+    color: gray;
+    margin-top: 11%;
+    text-align: center;
+    font-style: italic;
+}
+
+.direitos {
+    font-family: sans-serif;
+    color: gray;
+    margin-top: 100%;
+    text-align: center;
+    font-style: italic;
+}
+
+@media screen and (max-width: 768px) {
+    @keyframes subir {
+        0% { opacity: 0; transform: translateY(20px); }
+        50% { opacity: 1; transform: translateY(0px); text-shadow: 0px 0px 10px white; font-size: 40px; }
+        100% { text-shadow: none; transform: translateY(-35vh); font-size: 32px; }
+    }
+
+    .title {
+        font-size: 35px;
+        margin-top: 40vh;
+        padding: 0 10px;
+    }
+
+    .data-title {
+        font-size: 20px;
+        margin-top: 40vh;
+        padding: 0 10px;
+    }
+
+    .info {
+        font-size: 14px;
+        padding: 0 20px;
+    }
+
+    .historia-div {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 50px 0;
+    }
+
+    .info-historia {
+        width: 90%;
+        margin: 0 auto 20px auto;
+        font-size: 16px;
+    }
+
+    .foto {
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+        width: 80%;
+        max-width: 300px;
+    }
+
+    .img-nome {
+        margin-left: 0;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .feitos-div {
+        height: auto;
+        min-height: 100vh;
+        margin-top: 0;
+        padding: 40px 10px;
+    }
+
+    .feitos {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .datas {
+        height: auto;
+        min-height: 60vh;
+        margin-top: 0;
+        padding: 30px 15px;
+    }
+
+    .info-data {
+        font-size: 15px;
+        margin-top: 20px;
+    }
+
+    .creditos {
+        margin-top: 40px;
+    }
+
+    .direitos {
+        margin-top: 50px;
+    }
+
+    .modal-lateral {
+        width: 0;
+    }
+}
